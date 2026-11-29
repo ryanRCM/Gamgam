@@ -202,6 +202,8 @@ p{margin:0}
 #crashnum.boom{color:var(--red2)}
 #crashnum.won{color:var(--green)}
 .badge{font-family:var(--disp);font-size:7px;padding:3px 5px;border:1px solid var(--line2);color:var(--muted)}
+.badge.gold{color:var(--gold);border-color:var(--gold)}.badge.red{color:var(--red2);border-color:var(--red2)}
+.panel.paper .ledger div{border-bottom-color:#b9ad8c}.panel.paper .green{color:#1f6f3a}.panel.paper .red{color:#7a1f28}
 .ledger{display:flex;flex-direction:column;gap:3px;font-size:17px;max-height:220px;overflow:auto}
 .ledger div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted var(--line)}
 .horse{display:flex;align-items:center;gap:6px;font-size:17px}
@@ -235,5 +237,6 @@ p{margin:0}
 <div id="toast"></div>
 <div id="modal" hidden></div>
 <script src="game.js"></script>
+<script src="life.js"></script>
 </body>
 </html>

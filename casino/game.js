@@ -156,8 +156,8 @@ const Chat=(()=>{let el,box,viewersEl,hypeEl,timer,hype=0,users={},lastMsg=0,spo
     while(q.length&&q[0].at<=now){const m=q.shift();say(pick(NAMES),line(m.pool,m.v))}
     // Ambient chat: rate scales with viewers and hype
     const rate=.015+Math.min(.5,S.viewers/400)+hype*.5;if(R()<rate){if(sportsMode&&R()<.4)say(pick(NAMES),line('sports'));else if(S.tiltCount>=4&&R()<.3)say(pick(NAMES),line('tilt'));else if(S.debt>0&&R()<.12)say(pick(NAMES),['pay tony ',em()]);else say(pick(NAMES),line('idle'))}
-    if(R()<.0025+hype*.006){const amt=pick([1,2,5,5,10,20,50,100]);const d=h('div',{class:'m dono'},h('b',{},pick(NAMES)+' donated '+fmt(amt)+': '),pick(DONOS));push(d);S.bank+=amt;S.donos+=amt;renderHud(amt);snd.coin()}
-    if(R()<.0012+hype*.003){S.subs++;S.followers+=1;push(h('div',{class:'m sys'},pick(NAMES)+' just subscribed'+(R()<.3?' for '+ri(2,24)+' months':'')+'!'));S.bank+=5}
+    if(R()<.0025+hype*.006+(S.donoGoal?.004:0)){const amt=pick([1,2,5,5,10,20,50,100].concat(S.donoGoal?[50,100]:[]));const d=h('div',{class:'m dono'},h('b',{},pick(NAMES)+' donated '+fmt(amt)+': '),S.donoGoal&&R()<.5?'for the '+S.donoGoal.what.toLowerCase():pick(DONOS));push(d);S.bank+=amt;S.donos+=amt;renderHud(amt);snd.coin();window.LifeDono&&LifeDono(amt)}
+    if(R()<.0012+hype*.003){S.subs++;S.followers+=1;push(h('div',{class:'m sys'},pick(NAMES)+' just subscribed'+(R()<.3?' for '+ri(2,24)+' months':'')+'!'));S.bank+=5;window.LifeDono&&LifeDono(5)}
     if(R()<.0006){const n=ri(20,400);S.viewers+=n;S.followers+=Math.floor(n*.1);push(h('div',{class:'m sys'},pick(NAMES)+' is raiding with '+n+' viewers!'));burst('live',{},8);bump(.3)}
     if(now-lastMsg>4000&&R()<.02){say(pick(NAMES),[em(),em()])}
     if(S.viewers%100===0&&S.viewers>0&&R()<.3)push(h('div',{class:'m sys'},S.viewers+' viewers! '+pick(['stream is popping','welcome new chatters','say hi'])));
