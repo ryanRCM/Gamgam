@@ -22,3 +22,11 @@ It reads `CHANGELOG.md` (updates), `brain/dev/Bug log.md` (bugs) and `apps/life/
 ## Check
 
 `node tests/check.mjs [page.html]`: 14 checks at phone (390px) and laptop width.
+
+## Hindsight Casino 🎰
+
+`casino/` is an 8-bit fake-money gambling simulator built for phones: 14 casino games (dice, limbo, crash, mines, plinko, keno, wheel, hilo, blackjack, roulette, slots, coin flip, dragon tower, baccarat), a fictional sportsbook with singles and parlays, a live-stream mode with a chat that reacts to every bet, a loan shark, and a property ladder from a park bench to the big white house. Houses, the fruit machine, the stadium and the cage come from `terminal/pack`; the character is a still-portrait sheet (`casino/art/chars.png`, 6 wealth tiers × 3 moods).
+
+- **Play:** serve the folder (`python3 -m http.server 8787 --directory casino`) and open it on a phone-sized screen.
+- **Check:** `node casino/check.mjs` (9 checks at phone and laptop width).
+- Nothing here is real money, real odds, real teams or real people.
